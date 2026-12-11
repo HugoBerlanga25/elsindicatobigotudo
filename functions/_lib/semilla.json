@@ -32,14 +32,7 @@
   },
   "escape-setup": {
    "orden": "menor",
-   "top": [
-    {
-     "nombre": "@hugo.bigotudo",
-     "n": 1,
-     "puntos": 66.3,
-     "fecha": "11/12/2026"
-    }
-   ]
+   "top": []
   },
   "snake-bigotudo": {
    "orden": "mayor",
