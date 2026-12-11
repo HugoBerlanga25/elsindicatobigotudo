@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Modo Linux | El Sindicato Bigotudo</title>
+<meta name="description" content="Pulsa el botón, la web desaparece y solo vuelves si escapas de Vim y aciertas la contraseña. Conquista del día 1.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(/assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(/assets/fonts/chakra-petch-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(/assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--red:#ff2b2b;--ink:#f3e7df;--mut:#a99a95;--line:#3a1517}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--ink);font:16px/1.6 "Chakra Petch",system-ui,sans-serif}
+.bar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+.bar a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 19px "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.bar img{width:36px;height:36px;border-radius:50%}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+h1{font:900 clamp(46px,7vw,84px)/.92 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0 0 10px}
+h1 em{font-style:normal;color:var(--red)}
+.pedido{color:var(--mut);margin:0 0 6px}.pedido b{color:var(--ink)}
+.texto{max-width:56ch;margin:0 0 28px}
+.zona{border:1px solid var(--line);background:repeating-linear-gradient(-45deg,#0d0606 0 14px,#120808 14px 28px);padding:clamp(28px,6vw,56px) 20px;display:grid;place-items:center;gap:18px;text-align:center}
+.zona .ml-lanz{margin-top:56px}
+.peligro{font:700 13px ui-monospace,Menlo,Consolas,monospace;color:#ffcf3a;letter-spacing:.04em}
+.sub{color:var(--mut);font-size:14px;margin:0}
+@media(max-width:860px){main{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="/#conquistas"><img src="/assets/sindicato-96.webp" alt="">Volver al sindicato</a></header>
+<main>
+  <section>
+    <h1>Modo <em>Linux</em></h1>
+    <p class="pedido">Conquista del día 1. Lo pidió <a href="https://www.tiktok.com/@toniiii" style="color:var(--ink);font-weight:700">@toniiii</a>.</p>
+    <p class="texto">Pedisteis un botón que te obligue a programar con Linux. Aquí está. Si lo pulsas, la web desaparece: tendrás que escapar de Vim y sacar la contraseña del sindicato. No hace falta saber Linux: hay botones de ayuda y una pista cada 15 segundos. Cuanto antes vuelvas, más arriba en el ranking.</p>
+    <div class="zona">
+      <div class="peligro">⚠ NO PULSAR ⚠</div>
+      <div id="lanzador"></div>
+      <p class="sub">Levanta la tapa. Si te atreves.</p>
+    </div>
+  </section>
+  <aside id="records"></aside>
+</main>
+<script src="/assets/sindicato.js?v=5"></script>
+<script src="/assets/modo-linux.js?v=4"></script>
+<script>
+{
+  ModoLinux.boton(document.getElementById("lanzador"), { panel: true });
+  const fmt = (v) => Number(v).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " s";
+  const pintar = () => Sindicato.records({ juego: "modo-linux", titulo: "Modo Linux", unidad: " ", orden: "menor", donde: "#records", formato: (v) => fmt(v) });
+  pintar(); addEventListener("ml-marca", pintar);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escape del setup | El Sindicato Bigotudo</title>
+<meta name="description" content="Escape room en 3D: métete dentro del PC, arregla la CPU, la RAM, los ventiladores y la gráfica, consigue las 4 monedas y enciéndelo. Conquista del día 2 del Sindicato Bigotudo.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Escape del setup en 3D | El Sindicato Bigotudo">
+<meta property="og:image" content="/conquistas/escape-setup/portada.webp">
+<link rel="icon" href="/assets/favicon.png">
+<link rel="preload" href="/assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(/assets/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(/assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(/assets/fonts/chakra-petch-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(/assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--red:#ff2b2b;--ink:#f3e7df;--mut:#a99a95;--line:#3a1517;--oro:#ffc531;--mono:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#000;color:var(--ink);font:16px/1.6 "Chakra Petch",system-ui,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.bar{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line)}
+.bar a{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 19px "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase}
+.bar img{width:36px;height:36px;border-radius:50%}
+.cab{max-width:1200px;margin:0 auto;padding:clamp(18px,3vw,32px) max(4vw,16px) 14px;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 24px}
+h1{font:900 clamp(40px,6vw,72px)/.92 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0}
+h1 em{font-style:normal;color:var(--red)}
+.pedido{color:var(--mut);margin:0}.pedido a{color:var(--ink);font-weight:700}
+
+/* ---------- juego ---------- */
+.marco{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+#juego3d{position:relative;height:min(80svh,780px);min-height:480px;background:#07040b;border:1px solid var(--line);overflow:hidden;user-select:none;-webkit-user-select:none;isolation:isolate}
+@media(max-width:700px){.marco{padding:0}#juego3d{border-left:0;border-right:0;height:82svh}}
+#lienzo{position:absolute;inset:0;opacity:0;transition:opacity 1.2s}
+#juego3d.listo #lienzo{opacity:1}
+#flash{position:absolute;inset:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .3s;background:#fff}
+#flash.on{opacity:1}
+
+/* HUD */
+.hud{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:start;padding:12px;pointer-events:none;opacity:0;transform:translateY(-10px);transition:.5s .6s}
+#juego3d.jugando .hud{opacity:1;transform:none}
+.chip{display:flex;align-items:center;gap:10px;background:rgba(10,5,12,.72);border:1px solid rgba(255,255,255,.12);padding:6px 12px 6px 6px;backdrop-filter:blur(6px)}
+.chip b{background:var(--red);color:#000;font:900 18px/1 "Big Shoulders Display";text-transform:uppercase;padding:6px 8px}
+#reloj{font:700 20px var(--mono);letter-spacing:.02em}
+#monedas{display:flex;gap:6px;padding:7px 10px}
+#monedas i{width:28px;height:28px;border-radius:50%;border:2px dashed rgba(255,197,49,.45);display:grid;place-items:center;transition:.3s}
+#monedas i.lleno{border:2px solid #fff2b0;background:radial-gradient(circle at 35% 30%,#fff2b0,var(--oro) 45%,#b87905);box-shadow:0 0 14px rgba(255,197,49,.8);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pop{from{transform:scale(.2)}}
+.mandos{position:absolute;z-index:5;left:12px;bottom:12px;display:flex;gap:8px;opacity:0;transition:.5s .6s}
+#juego3d.jugando .mandos{opacity:1}
+.mandos button{background:rgba(10,5,12,.78);border:1px solid rgba(255,255,255,.16);color:var(--ink);padding:8px 14px;font-weight:700;backdrop-filter:blur(6px)}
+.mandos button:hover{border-color:var(--red)}
+#btnPista[data-n]::after{content:" · " attr(data-n)}
+
+/* bocadillo */
+#bocadillo{position:absolute;z-index:6;left:50%;bottom:66px;transform:translate(-50%,12px);width:min(560px,calc(100% - 24px));background:#f3e7df;color:#120a0a;font-weight:700;font-size:clamp(15px,2vw,17px);line-height:1.4;padding:12px 16px;border-left:6px solid var(--red);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s}
+#bocadillo.ver{opacity:1;transform:translate(-50%,0)}
+
+/* intro */
+.capa{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:20px;text-align:center}
+.capa[hidden]{display:none}
+#intro{background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.25),rgba(0,0,0,.85) 75%);transition:opacity .6s}
+#intro.fuera{opacity:0;pointer-events:none}
+.dia{font:900 clamp(110px,22vw,230px)/.8 "Big Shoulders Display",Impact,sans-serif;text-transform:uppercase;margin:0;color:#fff;text-shadow:0 0 40px rgba(255,43,43,.55),0 6px 0 var(--red);animation:entra 1s cubic-bezier(.2,1.4,.4,1) both}
+.dia small{display:block;font-size:.3em;letter-spacing:.04em;color:var(--red);text-shadow:none;margin-bottom:.12em}
+@keyframes entra{from{opacity:0;transform:scale(1.4);filter:blur(8px)}}
+.intro-txt{max-width:44ch;margin:18px auto 20px;color:#e0d4cf;animation:entra .8s .25s both}
+#introForm{display:grid;gap:10px;width:min(380px,100%);margin:0 auto;animation:entra .8s .4s both}
+#introForm label{font-size:14px;color:var(--mut);text-align:left}
+#iNom{background:rgba(0,0,0,.7);border:1px solid #5a2326;color:var(--ink);padding:12px;font:16px "Chakra Petch"}
+#iNom:focus{border-color:var(--red);outline:none}
+#iErr{min-height:1.2em;margin:0;color:#ff8a8a;font-size:14px}
+.btn{display:block;width:100%;background:var(--red);color:#000;border:0;font:900 30px/1 "Big Shoulders Display";text-transform:uppercase;padding:14px;text-decoration:none;box-shadow:0 0 30px rgba(255,43,43,.45);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.ayuda{font-size:13px;color:var(--mut);margin:12px 0 0}
+
+/* final */
+#fin{background:rgba(0,0,0,.6)}
+.caja{background:#0d0606;border:1px solid var(--line);border-top:6px solid var(--oro);padding:24px;max-width:420px;width:100%;animation:entra .7s cubic-bezier(.2,1.4,.4,1) both}
+.caja h2{font:900 clamp(40px,8vw,60px)/.9 "Big Shoulders Display";text-transform:uppercase;margin:0 0 6px}
+.caja p{margin:0 0 14px;color:var(--mut)}
+.tiempo{font:700 46px var(--mono);color:var(--oro);margin:0 0 4px}
+.res{min-height:1.5em;font-weight:700;color:var(--ink)!important}
+.res.top{color:var(--oro)!important}
+.caja form{display:flex;gap:8px;margin:0 0 12px}
+.caja form[hidden]{display:none}
+.caja input{flex:1;background:#000;border:1px solid var(--line);color:var(--ink);padding:11px;font:16px "Chakra Petch"}
+.caja form button{background:var(--red);border:0;color:#000;font:900 20px "Big Shoulders Display";text-transform:uppercase;padding:0 16px}
+.caja .btn{font-size:24px;padding:12px}
+.caja .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);font-size:18px;margin-top:10px;box-shadow:none}
+
+#records{max-width:1200px;margin:28px auto 0;padding:0 max(4vw,16px)}
+aside h2{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase;margin:0}
+.nota{max-width:1200px;margin:16px auto 40px;padding:0 max(4vw,16px);color:var(--mut);font-size:14px}
+@media (prefers-reduced-motion:reduce){.dia,.intro-txt,#introForm,.caja,#monedas i.lleno{animation:none}}
+</style>
+</head>
+<body>
+<header class="bar"><a href="/#conquistas"><img src="/assets/sindicato-96.webp" alt="">Volver al sindicato</a></header>
+<div class="cab">
+  <h1>Escape del <em>setup</em></h1>
+  <p class="pedido">Conquista del día 2. Lo pidió <a href="https://www.tiktok.com/@imp_08" target="_blank" rel="noopener">@imp_08</a>.</p>
+</div>
+
+<div class="marco">
+<div id="juego3d">
+  <div id="lienzo" aria-label="Escape del setup en 3D"></div>
+
+  <div class="hud">
+    <div class="chip"><b id="hudDia">Día 3</b><span id="reloj">00:00,0</span></div>
+    <div class="chip" id="monedas" aria-label="Monedas conseguidas"><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="mandos">
+    <button type="button" id="btnPista">Pista</button>
+    <button type="button" id="btnSonido" aria-pressed="false">Sonido</button>
+  </div>
+  <div id="bocadillo" role="status" aria-live="polite"></div>
+
+  <div class="capa" id="intro">
+    <div>
+      <p class="dia"><small>Escape del setup</small>Día <span id="introDia">3</span></p>
+      <p class="intro-txt">Te has quedado encerrado en el setup del sindicato. Métete dentro del PC, arregla sus 4 componentes, consigue las 4 monedas y enciéndelo para escapar.</p>
+      <form id="introForm" autocomplete="off">
+        <label for="iNom">Tu usuario de TikTok, para el ranking (opcional)</label>
+        <input id="iNom" placeholder="@tu_usuario" maxlength="25" autocapitalize="off" spellcheck="false">
+        <p id="iErr" role="alert"></p>
+        <button class="btn" id="iEmpezar">Empezar</button>
+      </form>
+      <p class="ayuda">Toca el suelo para andar y toca las cosas para usarlas. En ordenador también puedes moverte con WASD.</p>
+    </div>
+  </div>
+
+  <div class="capa" id="fin" hidden>
+    <div class="caja" role="dialog" aria-labelledby="finTit">
+      <h2 id="finTit">Has escapado</h2>
+      <div class="tiempo" id="finT">00:00,0</div>
+      <p id="finP">Sin pistas. Respeto.</p>
+      <p class="res" id="finRes" role="status"></p>
+      <form id="finForm" hidden><input id="fNom" placeholder="@tu_usuario" maxlength="25" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Tu usuario de TikTok"><button>Guardar</button></form>
+      <button class="btn" type="button" id="otraVez">Jugar otra vez</button>
+      <a class="btn ghost" href="#records" id="verRanking">Ver el ranking</a>
+    </div>
+  </div>
+
+  <div id="flash"></div>
+</div>
+</div>
+
+<aside id="records"></aside>
+<p class="nota">Funciona en móvil y en ordenador. Si va lento, cierra otras pestañas: es 3D de verdad.</p>
+
+<script src="/assets/sindicato.js?v=5"></script>
+<script>
+(() => {
+  const fmtS = (v) => Number(v).toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " s";
+  const pintar = () => Sindicato.records({ juego: "escape-setup", titulo: "Escape del setup", unidad: " ", orden: "menor", donde: "#records", formato: fmtS });
+  pintar(); addEventListener("escape-ranking", pintar);
+})();
+</script>
+<script type="module" src="/conquistas/escape-setup/juego3d.js?v=1"></script>
+</body>
+</html>

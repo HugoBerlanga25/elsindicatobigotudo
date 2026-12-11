@@ -1,0 +1,49 @@
+{
+ "carnets": [
+  {
+   "n": 1,
+   "nombre": "@hugo.bigotudo",
+   "cargo": "Fundador",
+   "fecha": "09/12/2026"
+  },
+  {
+   "n": 2,
+   "nombre": "@maikywaiky",
+   "cargo": "Drunken God",
+   "fecha": "09/12/2026"
+  },
+  {
+   "n": 3,
+   "nombre": "@zekan97",
+   "cargo": "Bigote Fanboy",
+   "fecha": "09/12/2026"
+  },
+  {
+   "n": 4,
+   "nombre": "@bunskukuk",
+   "cargo": "Peina Calvos",
+   "fecha": "09/12/2026"
+  }
+ ],
+ "records": {
+  "modo-linux": {
+   "orden": "menor",
+   "top": []
+  },
+  "escape-setup": {
+   "orden": "menor",
+   "top": [
+    {
+     "nombre": "@hugo.bigotudo",
+     "n": 1,
+     "puntos": 66.3,
+     "fecha": "11/12/2026"
+    }
+   ]
+  },
+  "snake-bigotudo": {
+   "orden": "mayor",
+   "top": []
+  }
+ }
+}

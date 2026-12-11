@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Sindicato Bigotudo</title>
+<meta name="claude:search" content="Web de la comunidad El Sindicato Bigotudo, una serie de TikTok en la que la web crece cada día con lo que pide la comunidad en comentarios. Tiene un muro de conquistas, con casillas que se van desbloqueando con lo que gana en comentarios, un generador de carnet de afiliado descargable y un acta diaria de lo añadido. Estética gamer oscura en negro y rojo neón, con calavera bigotuda, chispas y animaciones.">
+<meta name="description" content="La web que construye la comunidad: cada día, el comentario con más likes en TikTok se convierte en algo nuevo aquí dentro.">
+<meta property="og:title" content="El Sindicato Bigotudo">
+<meta property="og:description" content="Cada día, el comentario con más likes se convierte en algo nuevo en esta web.">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/big-shoulders-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/chakra-petch-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/sindicato-440.webp" imagesrcset="assets/sindicato-440.webp 440w, assets/sindicato.webp 720w" imagesizes="(max-width:600px) 74vw, 460px">
+<style>
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Big Shoulders Display";font-weight:900;font-display:swap;src:url(assets/fonts/big-shoulders-display-latin-900-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:400;font-display:swap;src:url(assets/fonts/chakra-petch-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:500;font-display:swap;src:url(assets/fonts/chakra-petch-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(assets/fonts/chakra-petch-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url(assets/fonts/chakra-petch-latin-700-normal.woff2) format("woff2")}
+/* VOICE: gamberro de recreativa de barrio, con jerga sindical (afiliados, asamblea, acta).
+   IDEA: la sede clandestina del sindicato: una recreativa donde la asamblea vota qué máquina entra cada día.
+   PICTURE: el escudo bigotudo gigante latiendo en neón, con anillos de engranaje girando y chispas subiendo.
+   COLOUR and TYPE: negro del logo, rojo neón, hueso de calavera, marrón bigote. Big Shoulders Display (rótulo industrial) + Chakra Petch.
+   LAYOUT: escenario centrado tipo cartel, bandas cruzadas como las espadas, muro de conquistas, carnet y acta. */
+:root{color-scheme:dark;--bg:#000;--s1:#0d0808;--s2:#170c0d;--line:#3a1517;--red:#ff2b2b;--red2:#b3121a;--redd:#5c070b;--ink:#f3e7df;--mut:#a99a95;--bigote:#7a4a2c;--fd:"Big Shoulders Display",Impact,"Arial Narrow",sans-serif;--fb:"Chakra Petch",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--fd);font-weight:900;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(38px,5.4vw,64px);text-transform:uppercase;letter-spacing:.01em}
+.band{padding:clamp(64px,9vw,128px) max(5vw,18px);position:relative}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:60ch;font-size:17px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn{--c:var(--red);display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;font:700 17px/1 var(--fb);text-decoration:none;border:0;cursor:pointer;color:#000;background:var(--c);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);position:relative;overflow:hidden;transition:transform .18s,filter .18s}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%);transition:transform .5s}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);filter:drop-shadow(0 0 14px rgba(255,43,43,.7))}.btn:hover::after{transform:translateX(120%)}}
+.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent}.btn:active{transform:scale(.97)}
+dialog:not([open]){display:none}
+@supports not (aspect-ratio:1){.stage{height:min(460px,74vw,46vh)}.card::before,.cart .scr::before{content:"";display:block;padding-top:63%}.cart .scr::before{padding-top:75%}}
+.btn{isolation:isolate}.btn.ghost{color:var(--ink)}.btn.ghost::before{content:"";position:absolute;inset:2px;z-index:-1;background:#000;clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px)}
+.btn svg{width:20px;height:20px;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ INTRO ============ -->
+<style>
+.intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none}
+.intro .half{position:absolute;left:0;right:0;height:50.5%;background:#000;transition:transform .8s cubic-bezier(.8,0,.2,1)}
+.intro .top{top:0;border-bottom:2px solid var(--red);box-shadow:0 6px 30px rgba(255,43,43,.6)}
+.intro .bot{bottom:0;border-top:2px solid var(--red);box-shadow:0 -6px 30px rgba(255,43,43,.6)}
+.intro .core{position:relative;z-index:2;text-align:center;transition:opacity .3s}
+.intro svg{width:min(260px,60vw);overflow:visible}
+.intro path{fill:var(--bigote);fill-opacity:0;stroke:var(--red);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px var(--red));animation:draw 1s ease-out forwards,fillin .4s .9s forwards}
+.intro p{font:600 15px var(--fb);color:var(--mut);margin:18px 0 0;letter-spacing:.04em}
+.intro p b{color:var(--red)}
+.intro.go .core{opacity:0}.intro.go .top{transform:translateY(-101%)}.intro.go .bot{transform:translateY(101%)}
+.intro.gone{display:none}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fillin{to{fill-opacity:1;stroke-width:1}}
+</style>
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="core">
+    <svg viewBox="0 0 200 64"><path pathLength="1" d="M100 24C108 14 124 8 140 14C152 19 160 30 174 30C184 30 190 22 189 14C196 20 197 34 188 43C176 55 152 54 134 46C120 40 110 38 100 42C90 38 80 40 66 46C48 54 24 55 12 43C3 34 4 20 11 14C10 22 16 30 26 30C40 30 48 19 60 14C76 8 92 14 100 24Z"/></svg>
+    <p>Abriendo la sede<b id="dots">...</b></p>
+  </div>
+</div>
+
+<!-- ============ NAV ============ -->
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:20px;padding:12px max(4vw,16px);transition:background .3s,box-shadow .3s}
+.nav.solid{background:rgba(0,0,0,.92);box-shadow:0 1px 0 var(--line)}
+@media (pointer:fine) and (min-width:901px){.nav.solid{background:rgba(0,0,0,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 21px var(--fd);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap}
+.brand img{width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 1px var(--red2),0 0 16px rgba(255,43,43,.45)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a{text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;padding:10px 12px;position:relative;transition:color .2s}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover,.links a.on{color:var(--ink)}.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+.nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:420px){.brand span{display:none}}
+</style>
+<nav class="nav" id="nav" aria-label="Principal">
+  <a class="brand" href="#inicio"><img src="assets/sindicato-96.webp" alt="" width="40" height="40"><span>El Sindicato Bigotudo</span></a>
+  <div class="links">
+    <a href="#votacion">En votación</a><a href="#conquistas">Conquistas</a><a href="#carnet">Carnet</a><a href="#muro">Muro</a><a href="#acta">Acta</a>
+  </div>
+  <a class="btn js-tiktok" href="https://www.tiktok.com/@hugobigotudo_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>Votar en TikTok</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<style>
+.hero{min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;padding:96px max(5vw,18px) 56px;position:relative;overflow:hidden;isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:radial-gradient(60% 50% at 50% 42%,rgba(160,10,18,.42),transparent 70%),radial-gradient(120% 80% at 50% 120%,rgba(90,6,10,.5),transparent 60%)}
+#sparks{position:absolute;inset:0;z-index:-2;width:100%;height:100%}
+.eco{position:absolute;z-index:-1;will-change:transform;top:50%;left:0;white-space:nowrap;font:900 clamp(160px,26vw,420px)/1 var(--fd);text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,43,43,.16);transform:translateY(-62%);animation:slide 60s linear infinite;pointer-events:none;user-select:none}
+@keyframes slide{to{transform:translate(-50%,-62%)}}
+.stage{position:relative;width:min(460px,74vw,46svh);aspect-ratio:1;margin:0 auto;perspective:900px}
+.stage .glow{position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,43,43,1),rgba(255,43,43,.75) 50%,rgba(255,43,43,.28) 75%,rgba(255,43,43,0) 100%);opacity:.38;will-change:transform,opacity;animation:beat 2.6s ease-in-out infinite}
+@keyframes beat{0%,100%{opacity:.28;transform:scale(.94)}12%{opacity:.55;transform:scale(1.02)}24%{opacity:.34}36%{opacity:.5;transform:scale(1)}}
+.tilt{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s ease-out;will-change:transform}
+.logo{position:absolute;inset:9%;width:82%;height:82%;border-radius:50%;cursor:pointer;box-shadow:0 0 24px rgba(255,43,43,.35);will-change:transform;animation:float 6s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+@keyframes float{0%,100%{transform:translate3d(0,0,40px)}50%{transform:translate3d(0,-10px,40px)}}
+.ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;will-change:transform}
+.ring.r1{animation:spin 40s linear infinite}
+.ring.r2{animation:spin 26s linear infinite reverse}
+.ring.r3{animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.nombre{margin-top:calc(-1 * clamp(14px,2.4vw,34px));position:relative;z-index:2}
+.nombre .n1{display:block;font-size:clamp(22px,3.4vw,40px);color:var(--red);letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 3px #000,0 0 18px rgba(255,43,43,.8);margin-bottom:-.06em}
+.nombre .n2{display:block;font-size:clamp(76px,14vw,196px);line-height:.86;text-transform:uppercase;color:var(--ink);text-shadow:0 0 2px #fff,0 0 22px rgba(255,43,43,.9),0 0 60px rgba(255,43,43,.55),0 6px 0 #000;animation:neon 3s 1.2s both}
+@keyframes neon{0%,6%,10%,14%{opacity:.15;text-shadow:none}4%,8%,12%,16%,100%{opacity:1}}
+.hero .lead{margin:22px auto 0;font-size:clamp(17px,1.6vw,20px);color:#d6c8c1}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+.status{display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:center;margin-top:30px;color:var(--mut);font-size:15px}
+.status b{color:var(--ink);font-family:var(--fd);font-size:22px;font-weight:900;margin-right:6px}
+.status .live{display:inline-flex;align-items:center;gap:8px}
+.status .live i{width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red);will-change:opacity;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+.scrollhint{position:absolute;bottom:18px;left:50%;translate:-50% 0;width:26px;height:42px;border:2px solid var(--line);border-radius:14px}
+.scrollhint::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--red);animation:wheel 1.8s infinite}
+@keyframes wheel{70%{transform:translateY(14px);opacity:0}100%{opacity:0}}
+@media(max-height:860px){.scrollhint{display:none}}
+@media (orientation:landscape) and (max-height:500px){.nombre .n2{font-size:22vh}.nombre .n1{font-size:7vh}.hero{padding-top:76px}}
+.hero.off *,.hero.off *::before,.hero.off *::after,.cross.off *,.card.off{animation-play-state:paused!important}
+</style>
+<header class="hero" id="inicio">
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <div class="eco" aria-hidden="true">Bigotudo Bigotudo Bigotudo Bigotudo</div>
+  <div>
+    <div class="stage" id="stage">
+      <div class="glow"></div>
+      <div class="tilt" id="tilt">
+        <svg class="ring r3" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="296" fill="none" stroke="#ff2b2b" stroke-opacity=".25" stroke-width="1" stroke-dasharray="2 10"/></svg>
+        <svg class="ring r1" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#ff2b2b">
+          <circle cx="300" cy="300" r="282" stroke-width="9" stroke-opacity=".18" stroke-dasharray="120 40 20 40"/>
+          <circle cx="300" cy="300" r="282" stroke-width="3" stroke-dasharray="120 40 20 40" stroke-opacity=".85"/>
+          <circle cx="300" cy="18" r="6" fill="#ff2b2b" stroke="none"/><circle cx="300" cy="582" r="6" fill="#ff2b2b" stroke="none"/>
+        </svg>
+        <svg class="ring r2" viewBox="0 0 600 600" aria-hidden="true" fill="none" stroke="#ff2b2b" stroke-opacity=".55">
+          <circle cx="300" cy="300" r="268" stroke-width="10" stroke-dasharray="4 18"/>
+          <path d="M18 300h-14M596 300h-14" stroke-width="2"/>
+        </svg>
+        <img class="logo" id="logo" src="assets/sindicato-440.webp" srcset="assets/sindicato-440.webp 440w, assets/sindicato.webp 720w" sizes="(max-width:600px) 74vw, 460px" decoding="async" alt="Escudo de El Sindicato Bigotudo: calavera con bigote, cascos y mando, con espadas cruzadas y corona" width="720" height="720" fetchpriority="high">
+      </div>
+    </div>
+    <h1 class="nombre"><span class="n1">El Sindicato</span><span class="n2">Bigotudo</span></h1>
+    <p class="lead">La web que construye la comunidad. Cada día, el comentario con más likes en TikTok se convierte en algo nuevo aquí dentro.</p>
+    <div class="cta">
+      <a class="btn" href="#conquistas">Ver las conquistas</a>
+      <a class="btn ghost js-tiktok" href="https://www.tiktok.com/@hugobigotudo_" target="_blank" rel="noopener">Pedir algo en TikTok</a>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="live"><i></i>En obras cada día</span>
+      <span><b id="sDia">0</b>días de sindicato</span>
+      <span><b id="sJuegos">0</b>conquistas</span>
+      <span><b id="sAfil">0</b>afiliados</span>
+    </div>
+  </div>
+  <div class="scrollhint" aria-hidden="true"></div>
+</header>
+
+<!-- ============ BANDAS CRUZADAS ============ -->
+<style>
+.cross{position:relative;height:clamp(150px,18vw,220px);overflow:hidden;margin:-30px 0}
+.strip{position:absolute;left:-10%;right:-10%;top:50%;display:flex;overflow:hidden;padding:14px 0;font:900 clamp(22px,2.6vw,32px)/1 var(--fd);text-transform:uppercase;white-space:nowrap}
+.strip.a{background:var(--red);color:#000;transform:translateY(-50%) rotate(-4deg);z-index:2;box-shadow:0 0 40px rgba(255,43,43,.45)}
+.strip.b{background:#000;color:var(--red);transform:translateY(-50%) rotate(3deg);border-block:2px solid var(--red2)}
+.strip .t{display:flex;flex:none;will-change:transform;gap:28px;padding-right:28px;align-items:center;animation:mq 30s linear infinite}
+.strip.b .t{animation-direction:reverse;animation-duration:36s}
+.strip svg{width:54px;height:18px;flex:none;fill:currentColor}
+@keyframes mq{to{transform:translateX(-100%)}}
+</style>
+<div class="cross" aria-hidden="true">
+  <div class="strip b"><div class="t" data-strip="Votad con likes|Nada de reuniones|Solo bigotes|Abierto 24 horas"></div></div>
+  <div class="strip a"><div class="t" data-strip="Se admiten peticiones|Gana el comentario con más likes|Cada día algo nuevo|Hecho por la comunidad"></div></div>
+</div>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<style>
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 40px;margin-bottom:clamp(36px,5vw,60px)}
+.head .lead{margin:0}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;position:relative;counter-reset:s}
+.steps::before,.steps::after{content:"";position:absolute;top:31px;left:32px;right:32px;height:2px;background:var(--line)}
+.steps::after{background:var(--red);box-shadow:0 0 12px var(--red);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.6,0,.2,1)}
+.steps.on::after{transform:scaleX(1)}
+.step{position:relative;counter-increment:s}
+.step .node{position:relative;z-index:1;width:64px;height:64px;display:grid;place-items:center;background:#000;border:2px solid var(--line);font:900 30px var(--fd);color:var(--mut);clip-path:polygon(30% 0,70% 0,100% 30%,100% 70%,70% 100%,30% 100%,0 70%,0 30%);transition:all .4s}
+.step .node::before{content:counter(s)}
+.steps.on .node{border-color:var(--red);color:#000;background:var(--red);box-shadow:0 0 24px var(--red)}
+.steps.on .step:nth-child(2) .node{transition-delay:.7s}.steps.on .step:nth-child(3) .node{transition-delay:1.4s}
+.step h3{font-size:clamp(28px,2.6vw,34px);text-transform:uppercase;margin:24px 0 10px}
+.step p{margin:0;color:var(--mut);max-width:36ch}
+@media(max-width:760px){
+  .steps{grid-template-columns:1fr;gap:34px;padding-left:88px}
+  .steps::before,.steps::after{top:32px;bottom:32px;left:31px;right:auto;width:2px;height:auto;transform-origin:top}
+  .steps::after{transform:scaleY(0)}.steps.on::after{transform:scaleY(1)}
+  .step .node{position:absolute;left:-88px;top:0}
+  .step h3{margin-top:8px}
+}
+</style>
+<section class="band" id="como">
+  <div class="wrap">
+    <div class="head">
+      <h2>Así funciona<br>el sindicato</h2>
+      <p class="lead">Aquí no manda nadie: manda la asamblea. Y la asamblea vota con likes.</p>
+    </div>
+    <ol class="steps" id="steps">
+      <li class="step"><div class="node" aria-hidden="true"></div><h3>Comentas en el vídeo</h3><p>Pide un juego, una herramienta o la locura que quieras ver en la web. Cuanto más concreta, mejor.</p></li>
+      <li class="step"><div class="node" aria-hidden="true"></div><h3>La asamblea vota</h3><p>Dale like a lo que quieras ver. El comentario con más likes al día siguiente se lleva la plaza.</p></li>
+      <li class="step"><div class="node" aria-hidden="true"></div><h3>Lo construyo</h3><p>Lo añado en el siguiente vídeo y se queda aquí para siempre, firmado con el nombre de quien lo pidió.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ EN VOTACIÓN ============ -->
+<style>
+#votacion{padding-top:0;padding-bottom:clamp(36px,5vw,64px)}
+.votos{list-style:none;margin:0;padding:0;display:grid;gap:14px;counter-reset:v}
+.voto{counter-increment:v;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:20px 22px;background:var(--s1);border:1px solid var(--line);position:relative;overflow:hidden}
+.voto::before{content:counter(v);grid-row:1/3;font:900 54px/1 var(--fd);color:var(--mut);text-align:center}
+.voto:first-child{border-color:var(--red);background:linear-gradient(100deg,#2a0b0e,var(--s1) 60%);box-shadow:0 0 30px rgba(255,43,43,.18)}
+.voto:first-child::before{color:var(--red);text-shadow:0 0 18px rgba(255,43,43,.7)}
+.voto q{font:800 clamp(22px,2.4vw,30px)/1.15 var(--fd);text-transform:uppercase;quotes:"“" "”";overflow-wrap:anywhere}
+.voto .quien{grid-column:2;color:var(--mut);font-size:15px}
+.voto .quien b{color:var(--ink)}
+.voto .likes{grid-row:1/3;grid-column:3;text-align:right;font:900 clamp(26px,3vw,38px)/1 var(--fd);white-space:nowrap}
+.voto .likes small{display:block;font:600 14px var(--fb);color:var(--mut)}
+.voto .gana{display:inline-block;margin-left:10px;padding:3px 9px;background:var(--red);color:#000;font:700 13px var(--fb);vertical-align:middle}
+.voto .barra{grid-column:2/4;height:6px;background:#2a1416;margin-top:6px}
+.voto .barra i{display:block;height:100%;background:var(--red);box-shadow:0 0 10px var(--red);transform-origin:left;transition:transform 1.2s cubic-bezier(.3,0,.2,1)}
+.votos.pre .barra i{transform:scaleX(0)!important}
+.vvacio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center;padding:28px;border:2px dashed var(--line);background:var(--s1)}
+.vvacio>svg{width:120px;fill:var(--bigote);stroke:var(--red);stroke-width:2}
+.vvacio h3{font-size:30px;text-transform:uppercase;margin-bottom:6px}
+.vvacio p{margin:0 0 16px;color:var(--mut);max-width:58ch}
+.vpie{color:var(--mut);font-size:14px;margin:16px 0 0}
+@media(max-width:600px){.voto{grid-template-columns:40px minmax(0,1fr);padding:16px}.voto::before{font-size:40px}.voto .likes{grid-row:auto;grid-column:2;text-align:left;font-size:24px}.voto .likes small{display:inline;margin-left:6px}.voto .barra{grid-column:1/-1}.vvacio{grid-template-columns:1fr}.vvacio>svg{width:90px}}
+</style>
+<section class="band" id="votacion">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>En votación ahora</h2><p class="lead" style="margin-top:14px">Los 3 comentarios con más likes del último vídeo. El que vaya primero cuando se cierre la votación entra en la web.</p></div>
+    </div>
+    <div id="vLista" aria-live="polite"></div>
+    <p class="vpie" id="vPie"></p>
+  </div>
+</section>
+
+<!-- ============ CONQUISTAS ============ -->
+<style>
+#conquistas{background:linear-gradient(180deg,transparent,var(--s1) 18%,var(--s1) 82%,transparent)}
+.count{font:900 clamp(56px,7vw,96px)/.8 var(--fd);color:var(--red);text-shadow:0 0 24px rgba(255,43,43,.6)}
+.count small{display:block;font:600 15px var(--fb);color:var(--mut);text-shadow:none;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid .cart.next{grid-column:1/-1}.grid .cart.lock:nth-child(n+6){display:none}.cart.lock p{display:none}.cart.lock h3{font-size:22px}.cart.lock .scr{aspect-ratio:16/9}}
+@media(max-width:520px){.grid a.cart{grid-column:1/-1}.cart{padding:26px 12px 14px}}
+.cart{--c:var(--red);position:relative;display:flex;flex-direction:column;text-decoration:none;background:linear-gradient(160deg,#241214,#120909);padding:30px 16px 18px;clip-path:polygon(0 18px,18px 0,22% 0,22% 8px,78% 8px,78% 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);transition:transform .3s,filter .3s;transform-style:preserve-3d}
+.cart::before{content:"";position:absolute;left:26%;right:26%;top:16px;height:6px;background:repeating-linear-gradient(90deg,#3a1d1f 0 3px,transparent 3px 7px)}
+.cart .scr{aspect-ratio:4/3;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#5a0d10,#050202 75%);background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,#000),#050202 75%);border:2px solid #000;box-shadow:inset 0 0 0 2px #2c1416,inset 0 0 40px #000;position:relative;overflow:hidden}
+.cart .scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);pointer-events:none}
+.cart .scr span{font:900 30px/1 var(--fd);text-transform:uppercase;text-align:center;padding:0 12px;color:#fff;text-shadow:0 0 14px var(--c)}
+.cart .scr img{width:100%;height:100%;object-fit:cover}
+.cart .dia{font:800 15px var(--fd);color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin-top:16px}
+.cart h3{font-size:28px;text-transform:uppercase;margin:4px 0 6px}
+.cart p{margin:0;color:var(--mut);font-size:15px;line-height:1.5}
+.cart .by{margin-top:auto;padding-top:14px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.cart .by b{color:var(--ink)}
+@media (hover:hover){a.cart:hover{filter:drop-shadow(0 0 18px rgba(255,43,43,.45))}}
+.cart.next{background:linear-gradient(160deg,#3a0b0f,#140607)}
+.cart.next .scr{background:#050202}
+.cart.next .scr span{animation:blink 1.2s steps(2) infinite;font-size:26px}
+.cart.next .btn{margin-top:16px;min-height:46px;font-size:15px}
+.cart.lock{opacity:.4;filter:grayscale(.6)}
+.cart.lock .scr svg{width:44px;height:44px;fill:none;stroke:var(--mut);stroke-width:1.6}
+.cart.lock h3{color:var(--mut)}
+.buscar{display:none;margin:-20px 0 30px;max-width:420px}
+.buscar.on{display:block}
+.buscar input{width:100%;min-height:50px;padding:0 16px;font:16px var(--fb);color:var(--ink);background:#000;border:2px solid var(--line);outline:0}
+.buscar input:focus{border-color:var(--red)}
+.vacio{color:var(--mut);grid-column:1/-1}
+</style>
+<section class="band" id="conquistas">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Las conquistas del sindicato</h2><p class="lead" style="margin-top:14px">Todo lo que la asamblea ha ganado en comentarios: juegos, herramientas o cualquier locura. Cada casilla es un día de la serie, y las apagadas aún no existen porque las vais a decidir vosotros.</p></div>
+      <div class="count" aria-live="polite"><span id="cJuegos">0</span><small>conquistas desbloqueadas</small></div>
+    </div>
+    <div class="buscar" id="buscarWrap"><label class="sr" for="buscar">Buscar conquistas</label><input id="buscar" type="search" placeholder="Buscar conquista o afiliado..." autocomplete="off"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ CARNET ============ -->
+<style>
+.carnet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.form{display:grid;gap:18px;margin-top:30px;max-width:440px}
+.form label{display:grid;gap:8px;font-weight:600;font-size:15px}
+.form input,.form select{min-height:52px;padding:0 16px;font:500 16px var(--fb);color:var(--ink);background:#000;border:2px solid var(--line);border-radius:0;outline:0;transition:border-color .2s}
+.form input:focus,.form select:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(255,43,43,.15)}
+.form .row{display:flex;flex-wrap:wrap;gap:12px}
+.cardzone{perspective:1100px;display:grid;place-items:center}
+.card{will-change:transform;--rx:0deg;--ry:0deg;--mx:50%;--my:50%;width:min(100%,560px);aspect-ratio:1.586;position:relative;border-radius:18px;overflow:hidden;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .2s ease-out;background:radial-gradient(120% 90% at 85% 15%,#4a0a10,#160607 60%,#050202);box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px #4a1518,0 0 50px rgba(255,43,43,.18);animation:cardin 7s ease-in-out infinite}
+@keyframes cardin{0%,100%{rotate:-2deg}50%{rotate:1deg}}
+.card .top{position:absolute;left:0;right:0;top:0;height:20%;background:var(--red);display:flex;align-items:center;justify-content:space-between;padding:0 5%;color:#000;font:900 clamp(15px,2.6vw,24px)/1 var(--fd);text-transform:uppercase}
+.card .top small{font:700 clamp(10px,1.5vw,13px) var(--fb);text-transform:none}
+.card .foto{position:absolute;left:5%;top:27%;width:33%;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 3px #000,0 0 0 5px var(--red2)}
+.card .datos{position:absolute;left:43%;right:5%;top:27%;display:grid;gap:clamp(4px,1.2vw,10px)}
+.card .k{font:600 clamp(9px,1.3vw,12px) var(--fb);color:var(--mut)}
+.card .v{font:900 clamp(18px,3.4vw,32px)/1 var(--fd);text-transform:uppercase;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .v.s{font-size:clamp(13px,2vw,19px);color:var(--red)}
+.card .duo{display:flex;gap:10%}
+.card .barras{position:absolute;left:5%;right:36%;bottom:6%;height:9%;display:flex;gap:2px;align-items:stretch;opacity:.85}
+.card .barras i{background:var(--ink);flex:none}
+.card .sello{position:absolute;right:5%;bottom:5%;width:23%;aspect-ratio:1;border:3px solid rgba(255,43,43,.75);border-radius:50%;display:grid;place-items:center;transform:rotate(-16deg);color:rgba(255,43,43,.85);font:900 clamp(11px,2vw,18px)/1 var(--fd);text-transform:uppercase;text-align:center;box-shadow:inset 0 0 0 4px transparent,inset 0 0 0 6px rgba(255,43,43,.5);mix-blend-mode:screen}
+.card .holo{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.22),transparent 40%),linear-gradient(115deg,transparent 30%,rgba(255,80,80,.12) 45%,rgba(255,200,200,.18) 50%,rgba(255,80,80,.12) 55%,transparent 70%);background-size:100% 100%,250% 250%;background-position:0 0,var(--mx) var(--my);mix-blend-mode:screen}
+.cardzone .hint{margin-top:18px;color:var(--mut);font-size:14px;text-align:center}
+@media(max-width:860px){.carnet{grid-template-columns:1fr}.form{max-width:none}}
+dialog{background:#0a0505;color:var(--ink);border:2px solid var(--red2);padding:22px;max-width:min(640px,92vw);box-shadow:0 0 60px rgba(255,43,43,.3)}
+dialog::backdrop{background:rgba(0,0,0,.8);backdrop-filter:blur(4px)}
+dialog img{width:100%;border-radius:12px}
+dialog p{color:var(--mut);font-size:15px}
+dialog .row{display:flex;flex-wrap:wrap;gap:12px}
+.ayuda{margin:-8px 0 0;color:var(--mut);font-size:14px}
+.estado{margin:0;min-height:1.6em;font-weight:600;font-size:15px}
+.estado.err{color:#ff7a70}.estado.ok{color:var(--ink)}
+.form button[disabled]{opacity:.6;pointer-events:none}
+.form input:disabled,.form select:disabled{opacity:.55}
+.yaes{margin-top:30px;padding:20px;border:1px solid var(--red2);background:linear-gradient(100deg,#2a0b0e,#000);max-width:440px}
+.yaes p{margin:0 0 14px;font-size:18px}.yaes b{font-family:var(--fd);font-size:28px;color:var(--red)}
+.yaes .row{display:flex;flex-wrap:wrap;gap:12px}
+.form[hidden],.yaes[hidden]{display:none}
+</style>
+<section class="band" id="carnet">
+  <div class="wrap carnet">
+    <div>
+      <h2>Saca tu carnet de afiliado</h2>
+      <p class="lead" style="margin-top:16px">Todo sindicato que se precie tiene carnet. Pon tu nombre de TikTok, invéntate tu cargo y entra en el muro de afiliados. El número va por orden de llegada: cuanto más bajo, más OG.</p>
+      <form class="form" id="form" autocomplete="off">
+        <label>Tu nombre en TikTok<input id="fNombre" maxlength="25" placeholder="@tu_nombre" spellcheck="false" autocapitalize="off" autocorrect="off" inputmode="email" aria-describedby="fAyuda"></label>
+        <p class="ayuda" id="fAyuda">Solo letras, números, puntos y guiones bajos, como en TikTok. Un carnet por nombre. El cargo lo inventas tú (si lo dejas vacío serás afiliado raso), y no se puede cambiar después.</p>
+        <label>Tu cargo en el sindicato<input id="fCargo" maxlength="28" placeholder="Ej: Delegado del bigote" spellcheck="true" autocomplete="off"></label>
+        <div class="row"><button class="btn" type="submit" id="fEnviar">Sacar mi carnet</button><button class="btn ghost" type="button" id="fAzar">Darme una idea</button></div>
+        <p class="estado" id="fEstado" role="status"></p>
+      </form>
+      <div class="yaes" id="yaEs" hidden>
+        <p>Eres el afiliado <b id="yaNum"></b> del sindicato.</p>
+        <div class="row"><button class="btn" type="button" id="yaBajar">Descargar mi carnet</button><button class="btn ghost" type="button" id="yaOtro">Sacar otro carnet</button></div>
+      </div>
+    </div>
+    <div class="cardzone">
+      <div class="card" id="card" aria-label="Vista previa del carnet de afiliado" role="img">
+        <div class="top">El Sindicato Bigotudo<small>Carnet de afiliado</small></div>
+        <img class="foto" src="assets/sindicato-440.webp" alt="" loading="lazy" decoding="async">
+        <div class="datos">
+          <div><div class="k">Nombre</div><div class="v" id="cNombre">@tu_nombre</div></div>
+          <div><div class="k">Cargo</div><div class="v s" id="cCargo">Afiliado raso</div></div>
+          <div class="duo"><div><div class="k">Nº de afiliado</div><div class="v s" id="cNum">Por asignar</div></div><div><div class="k">Fecha de alta</div><div class="v s" id="cFecha"></div></div></div>
+        </div>
+        <div class="sello">Afiliado<br>con bigote</div>
+        <div class="barras" id="cBarras"></div>
+        <div class="holo"></div>
+      </div>
+      <p class="hint">Mueve el ratón o el dedo por encima del carnet.</p>
+    </div>
+  </div>
+  <dialog id="dlg">
+    <img id="dlgImg" alt="Tu carnet de afiliado de El Sindicato Bigotudo">
+    <p>Si no se ha descargado solo, mantén pulsada la imagen (o clic derecho) y guárdala.</p>
+    <div class="row"><a class="btn" id="dlgDl" download="carnet-sindicato-bigotudo.png">Descargar otra vez</a><button class="btn ghost" id="dlgX" type="button">Cerrar</button></div>
+  </dialog>
+</section>
+
+<!-- ============ MURO ============ -->
+<style>
+#muro{background:linear-gradient(180deg,transparent,var(--s2) 30%,var(--s1))}
+.mbar{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.tabs{display:flex;gap:0;border:2px solid var(--line)}
+.tabs button{min-height:46px;padding:0 18px;background:none;border:0;color:var(--mut);font:600 15px var(--fb);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--red);color:#000}
+.mbuscar{display:flex;gap:0;flex:1 1 280px;max-width:420px}
+.mbuscar input{flex:1;min-height:48px;padding:0 14px;font:16px var(--fb);color:var(--ink);background:#000;border:2px solid var(--line);border-right:0;border-radius:0;outline:0}
+.mbuscar input:focus{border-color:var(--red)}
+.mbuscar .btn{min-height:48px;clip-path:none;padding:0 18px;font-size:15px}
+.mestado{color:var(--mut);margin:0 0 18px;min-height:1.6em}
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.af{position:relative;padding:14px 14px 12px;background:linear-gradient(150deg,#2a0d10,#0c0505 70%);border:1px solid #3a1517;border-radius:10px;overflow:hidden;min-height:118px}
+.af::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--red)}
+.af .num{font:900 34px/1 var(--fd);color:var(--red)}
+.af .nom{font:800 20px/1.1 var(--fd);text-transform:uppercase;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.af .car{color:var(--mut);font-size:13px;margin-top:3px}
+.af .fec{position:absolute;right:12px;top:14px;color:var(--mut);font-size:12px}
+.af svg{position:absolute;right:12px;bottom:12px;width:26px;height:20px;fill:#e8b84a}
+.af.jefe{border-color:#6b4c12;background:linear-gradient(150deg,#33200a,#0c0505 70%)}
+.af.jefe::before{background:linear-gradient(90deg,#e8b84a,#ff2b2b)}
+.af.jefe .num{color:#ffcf66;text-shadow:0 0 14px rgba(232,184,74,.4)}
+.af.yo{outline:2px solid var(--ink);outline-offset:2px}
+.af.yo::after{content:"Tú";position:absolute;right:12px;bottom:12px;padding:1px 7px;background:var(--ink);color:#000;font-weight:700;font-size:13px}
+.af.yo.jefe::after{right:46px}
+.af.nuevo{animation:entra .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes entra{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.mmas{text-align:center;margin-top:26px}
+.mmas .btn[hidden]{display:none}
+@media(max-width:520px){.muro{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.af .num{font-size:28px}.af .nom{font-size:17px}.af .fec{display:none}.af.yo::after,.af.yo.jefe::after{top:12px;bottom:auto;right:12px}}
+</style>
+<section class="band" id="muro">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>El muro de afiliados</h2><p class="lead" style="margin-top:14px">Todos los carnets, en orden de llegada. Cuanto más bajo el número, más OG. La corona solo la lleva el fundador.</p></div>
+      <div class="count"><span id="mTotal">0</span><small>afiliados en el sindicato</small></div>
+    </div>
+    <div class="mbar">
+      <div class="tabs" role="tablist" aria-label="Qué afiliados ver">
+        <button type="button" role="tab" aria-selected="true" data-v="ultimos">Últimos en llegar</button>
+        <button type="button" role="tab" aria-selected="false" data-v="primeros">Los 100 primeros</button>
+      </div>
+      <form class="mbuscar" id="mBuscar" role="search"><label class="sr" for="mQ">Buscar afiliado por nombre</label><input id="mQ" placeholder="Buscar @nombre" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn" type="submit">Buscar</button></form>
+    </div>
+    <p class="mestado" id="mEstado" role="status"></p>
+    <div class="muro" id="mGrid"></div>
+    <div class="mmas"><button class="btn ghost" type="button" id="mMas" hidden>Ver más afiliados</button></div>
+  </div>
+</section>
+
+<!-- ============ ACTA ============ -->
+<style>
+#acta{background:var(--s1)}
+.acta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(30px,6vw,90px)}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 34px 32px}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;background:var(--red);transform:rotate(45deg);box-shadow:0 0 14px var(--red)}
+.tl li.pend::before{background:#000;border:2px solid var(--mut);box-shadow:none}
+.tl .f{font:800 16px var(--fd);color:var(--red);text-transform:uppercase;letter-spacing:.05em}
+.tl li.pend .f{color:var(--mut)}
+.tl h3{font-size:28px;text-transform:uppercase;margin:4px 0 6px}
+.tl p{margin:0;color:var(--mut)}
+.fund{display:flex;gap:22px;align-items:center;margin-top:36px;padding:22px;background:#000;border:1px solid var(--line)}
+.fund img{width:110px;height:110px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--red2),0 0 26px rgba(255,43,43,.4)}
+.fund h3{font-size:30px;text-transform:uppercase}
+.fund p{margin:4px 0 0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.acta{grid-template-columns:1fr}}
+@media(max-width:440px){.fund{flex-direction:column;align-items:flex-start}}
+</style>
+<section class="band" id="acta">
+  <div class="wrap acta">
+    <div>
+      <h2>Acta de la asamblea</h2>
+      <p class="lead" style="margin-top:16px">El registro oficial de todo lo que entra en la web, día a día. Si está aquí, lo votasteis vosotros.</p>
+      <div class="fund">
+        <img src="assets/hugo-240.webp" alt="Retrato ilustrado de Hugo Bigotudo" width="110" height="110" loading="lazy" decoding="async">
+        <div><h3>Hugo Bigotudo</h3><p>Fundador y único obrero de la construcción. Lee la asamblea, cuenta los likes y se pone a picar código.</p></div>
+      </div>
+    </div>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<style>
+.foot{padding:clamp(70px,9vw,120px) max(5vw,18px) 40px;text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line);background:radial-gradient(70% 100% at 50% 100%,rgba(120,8,14,.45),transparent 70%)}
+.foot h2{font-size:clamp(44px,8vw,110px);line-height:.9}
+.foot .lead{margin:18px auto 30px}
+.foot .small{margin-top:60px;display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:center;align-items:center;color:var(--mut);font-size:14px}
+.foot .small img{width:34px;height:34px;border-radius:50%}
+.linkbtn{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.linkbtn:hover{color:var(--ink)}
+</style>
+<footer class="foot">
+  <h2>¿Qué va mañana?<br>Tú decides.</h2>
+  <p class="lead">Pásate por el último vídeo, deja tu petición y vota las que más te gusten. La web es vuestra.</p>
+  <a class="btn js-tiktok" href="https://www.tiktok.com/@hugobigotudo_" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>Ir al último vídeo</a>
+  <div class="small">
+    <img src="assets/hugo-240.webp" alt="" width="34" height="34" loading="lazy" decoding="async">
+    <span>El Sindicato Bigotudo, <span id="anio">2026</span>. Construida por Hugo Bigotudo y la asamblea.</span>
+    <button class="linkbtn" id="copiar" type="button">Copiar enlace de la web</button>
+  </div>
+</footer>
+
+<!-- ============ EXTRAS ============ -->
+<style>
+.toast{position:fixed;left:50%;bottom:24px;z-index:90;translate:-50% 140%;background:#000;border:2px solid var(--red);padding:14px 20px;font-weight:600;box-shadow:0 0 30px rgba(255,43,43,.4);visibility:hidden;transition:translate .4s cubic-bezier(.2,1.4,.4,1),visibility 0s .4s;translate:-50% calc(100% + 60px);max-width:90vw;text-align:center}
+.toast.on{translate:-50% 0;visibility:visible;transition:translate .4s cubic-bezier(.2,1.4,.4,1)}
+.rain{position:fixed;top:-60px;z-index:80;pointer-events:none;width:70px;fill:var(--bigote);stroke:#000;stroke-width:3;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(115vh) rotate(var(--r))}}
+body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.035;background-image:url(assets/ruido.png);background-size:110px}
+</style>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bigote" viewBox="0 0 200 64"><path d="M100 24C108 14 124 8 140 14C152 19 160 30 174 30C184 30 190 22 189 14C196 20 197 34 188 43C176 55 152 54 134 46C120 40 110 38 100 42C90 38 80 40 66 46C48 54 24 55 12 43C3 34 4 20 11 14C10 22 16 30 26 30C40 30 48 19 60 14C76 8 92 14 100 24Z"/></symbol></svg>
+
+<script>
+{
+/* =========================================================
+   CONFIGURACIÓN: lo que se cambia cada día
+   ========================================================= */
+const CONFIG = {
+  tiktok: "https://www.tiktok.com/@hugobigotudo_",   // enlace a tu perfil de TikTok
+  lanzamiento: [2026, 12, 9],          // año, mes, día del primer vídeo
+};
+
+/* Cada conquista nueva (juego, herramienta o lo que gane): una entrada aquí y su carpeta en /conquistas/<slug>/index.html
+   Ejemplo:
+   { dia: 1, slug: "snake-bigotudo", titulo: "Snake bigotudo", descripcion: "El clásico, pero la serpiente lleva bigote.",
+     pedidoPor: "@usuario", likes: 1240, color: "#ff2b2b", portada: "" }  */
+const CONQUISTAS = [
+  { dia: 1, slug: "modo-linux", titulo: "Modo Linux", descripcion: "Un botón que te obliga a programar con Linux. La web desaparece y solo vuelves si escapas de Vim.", pedidoPor: "@toniiii", color: "#ff2b2b", portada: "conquistas/modo-linux/portada.webp" },
+  { dia: 2, slug: "escape-setup", titulo: "Escape del setup", descripcion: "Escape room en 3D: métete dentro del PC, arregla sus 4 componentes, consigue las 4 monedas y enciéndelo.", pedidoPor: "@imp_08", color: "#9b5cff", portada: "conquistas/escape-setup/portada.webp?v=2" },
+];
+
+/* El acta: una entrada por día */
+const ACTA = [
+  { dia: 0, fecha: [2026, 12, 9], titulo: "Se funda el sindicato", texto: "Abre la sede: el muro de conquistas vacío, los carnets de afiliado y esta acta. Lo demás lo decidís vosotros." },
+  { dia: 1, fecha: [2026, 12, 9], titulo: "Modo Linux", texto: "Primera conquista, pedida por @toniiii: un botón con tapa de seguridad que apaga la web y te encierra en Linux. Solo vuelves si escapas de Vim y aciertas la contraseña." },
+  { dia: 2, fecha: [2026, 12, 10], titulo: "Escape del setup", texto: "Segunda conquista, pedida por @imp_08: un escape room en 3D. Te metes dentro del PC, lo arreglas pieza a pieza y lo enciendes para escapar." },
+];
+
+/* ========================================================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || /Android.*(Go|Lite)/i.test(navigator.userAgent);
+const finePointer = matchMedia("(pointer:fine)").matches;
+const fmtFecha = ([y,m,d]) => new Date(y, m-1, d).toLocaleDateString("es-ES", {day:"numeric", month:"long", year:"numeric"});
+const BIG = '<svg viewBox="0 0 200 64" aria-hidden="true"><use href="#bigote"/></svg>';
+
+document.querySelectorAll(".js-tiktok").forEach(a => a.href = CONFIG.tiktok);
+$("#anio").textContent = new Date().getFullYear();
+
+/* ---------- Intro ---------- */
+const intro = $("#intro");
+let seen = false; try { seen = sessionStorage.getItem("sb-intro") === "1"; sessionStorage.setItem("sb-intro","1"); } catch(e) {}
+if (reduce || seen) intro.classList.add("gone");
+else {
+  setTimeout(() => intro.classList.add("go"), 1500);
+  setTimeout(() => intro.classList.add("gone"), 2400);
+}
+
+/* ---------- Contadores ---------- */
+const [ly,lm,ld] = CONFIG.lanzamiento;
+const hoy = new Date(); hoy.setHours(0,0,0,0);
+const dias = Math.max(0, Math.round((hoy - new Date(ly, lm-1, ld)) / 864e5));
+function contar(el, to) {
+  if (reduce || to === 0) { el.textContent = to; return; }
+  const t0 = performance.now(), d = 1200;
+  const f = t => { const p = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+}
+setTimeout(() => { contar($("#sDia"), dias); contar($("#sJuegos"), CONQUISTAS.length); contar($("#cJuegos"), CONQUISTAS.length); }, seen || reduce ? 0 : 2000);
+
+/* ---------- Bandas ---------- */
+document.querySelectorAll("[data-strip]").forEach(t => {
+  const html = t.dataset.strip.split("|").map(x => `<span>${esc(x)}</span>${BIG}`).join("");
+  t.innerHTML = html;
+  const clone = t.cloneNode(true); clone.removeAttribute("data-strip");
+  t.after(clone);
+});
+
+/* ---------- Conquistas ---------- */
+const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function pintarSala(filtro = "") {
+  const q = filtro.trim().toLowerCase();
+  const lista = CONQUISTAS.slice().sort((a,b) => a.dia - b.dia).filter(j => !q || (j.titulo + " " + j.pedidoPor + " " + j.descripcion).toLowerCase().includes(q));
+  const sig = (CONQUISTAS.reduce((m,j) => Math.max(m, j.dia), 0)) + 1;
+  let html = "";
+  const siguiente = `<div class="cart next"><div class="scr"><span>Plaza<br>reservada</span></div><div class="dia">Día ${sig}</div><h3>Lo decide la asamblea</h3><p>El comentario con más likes del último vídeo ocupará esta casilla.</p><a class="btn js-tiktok" href="${esc(CONFIG.tiktok)}" target="_blank" rel="noopener">Proponer en TikTok</a></div>`;
+  html += lista.map(j => `<a class="cart" href="conquistas/${encodeURIComponent(j.slug)}/" style="--c:${/^#[0-9a-f]{3,8}$/i.test(j.color||"") ? j.color : "#ff2b2b"}">
+      <div class="scr">${j.portada ? `<img src="${esc(j.portada)}" alt="" loading="lazy">` : `<span>${esc(j.titulo)}</span>`}</div>
+      <div class="dia">Día ${esc(j.dia)}</div><h3>${esc(j.titulo)}</h3><p>${esc(j.descripcion)}</p>
+      <div class="by"><span>Pedido por <b>${esc(j.pedidoPor)}</b></span>${j.likes ? `<span>${Number(j.likes).toLocaleString("es-ES")} likes</span>` : ""}</div></a>`).join("");
+  if (!q) html += siguiente;
+  if (q && !lista.length) html += `<p class="vacio">Nada con “${esc(filtro)}”. Prueba con otro nombre o pídelo en TikTok.</p>`;
+  if (!q) { const ghosts = Math.max(0, 7 - CONQUISTAS.length); for (let i = 1; i <= ghosts; i++) html += `<div class="cart lock" aria-hidden="true"><div class="scr">${LOCK}</div><div class="dia">Día ${sig + i}</div><h3>Sin desbloquear</h3><p>Todavía nadie lo ha pedido.</p></div>`; }
+  $("#grid").innerHTML = html;
+  bindTilt();
+}
+if (CONQUISTAS.length >= 6) $("#buscarWrap").classList.add("on");
+$("#buscar").addEventListener("input", e => pintarSala(e.target.value));
+pintarSala();
+
+function bindTilt() {
+  if (reduce || !finePointer) return;
+  document.querySelectorAll("a.cart,.cart.next").forEach(c => {
+    c.onmousemove = e => { const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; c.style.transform = `perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateY(-6px)`; };
+    c.onmouseleave = () => c.style.transform = "";
+  });
+}
+
+/* ---------- Acta ---------- */
+const sigDia = ACTA.reduce((m,a) => Math.max(m, a.dia), 0) + 1;
+$("#tl").innerHTML = `<li class="pend"><div class="f">Día ${sigDia}, próximamente</div><h3>Lo que gane en comentarios</h3><p>Aún en votación. Pásate por el último vídeo y vota.</p></li>` +
+  ACTA.slice().sort((a,b) => b.dia - a.dia).map(a => `<li><div class="f">Día ${esc(a.dia)}, ${esc(fmtFecha(a.fecha))}</div><h3>${esc(a.titulo)}</h3><p>${esc(a.texto)}</p></li>`).join("");
+
+/* ---------- Pasos ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold:.4});
+io.observe($("#steps"));
+
+/* ---------- Nav ---------- */
+const nav = $("#nav");
+const navLinks = [...document.querySelectorAll(".links a")];
+const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id)); }), {rootMargin:"-45% 0px -50% 0px"});
+["votacion","conquistas","carnet","muro","acta"].forEach(id => secObs.observe(document.getElementById(id)));
+addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), {passive:true});
+
+/* ---------- Rendimiento: perfil del dispositivo ---------- */
+/* Pausa las animaciones de lo que no se ve */
+const pausa = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("off", !e.isIntersecting)), {rootMargin: "80px"});
+document.querySelectorAll(".hero,.cross,#card").forEach(el => pausa.observe(el));
+
+/* ---------- Logo: inclinación con el ratón ---------- */
+const tilt = $("#tilt");
+if (!reduce && finePointer) {
+  let px = 0, py = 0, pend = false;
+  addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") return;
+    px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
+    if (!pend) { pend = true; requestAnimationFrame(() => { pend = false; if (scrollY < innerHeight) tilt.style.transform = `rotateY(${px*18}deg) rotateX(${-py*18}deg)`; }); }
+  }, {passive:true});
+}
+
+/* ---------- Chispas ---------- */
+const cv = $("#sparks"), ctx = cv.getContext("2d", {alpha: true});
+let W = 0, H = 0, parts = [], running = false, onScreen = false;
+const dpr = Math.min(lowEnd ? 1 : 1.5, devicePixelRatio || 1);
+/* Chispa pre-dibujada una sola vez: mucho más barato que shadowBlur en cada frame */
+const sprite = document.createElement("canvas"); sprite.width = sprite.height = 32;
+{ const g = sprite.getContext("2d"), gr = g.createRadialGradient(16,16,0,16,16,16);
+  gr.addColorStop(0,"rgba(255,220,190,1)"); gr.addColorStop(.22,"rgba(255,90,50,1)"); gr.addColorStop(.5,"rgba(255,43,43,.4)"); gr.addColorStop(1,"rgba(255,43,43,0)");
+  g.fillStyle = gr; g.fillRect(0,0,32,32); }
+function size() { W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalCompositeOperation = "lighter"; }
+const nueva = (y) => ({ x: Math.random() * W, y: y ?? H + 10, vx: (Math.random() - .5) * .4, vy: -(.4 + Math.random() * 1.4), r: .6 + Math.random() * 2, a: .3 + Math.random() * .7, w: Math.random() * 6.28 });
+let lastT = 0;
+function loop(t) {
+  if (!running) return;
+  const dt = lastT ? Math.min(3, (t - lastT) / 16.67) : 1; lastT = t;
+  ctx.clearRect(0,0,W,H);
+  for (const p of parts) {
+    p.w += .03 * dt; p.x += (p.vx + Math.sin(p.w) * .3) * dt; p.y += p.vy * dt; p.a -= .0016 * dt;
+    if (p.y < -10 || p.a <= 0) Object.assign(p, nueva());
+    const s = p.r * 9; ctx.globalAlpha = p.a; ctx.drawImage(sprite, p.x - s/2, p.y - s/2, s, s);
+  }
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
+}
+function arrancar() { const debe = onScreen && !document.hidden; if (debe && !running) { running = true; lastT = 0; requestAnimationFrame(loop); } else if (!debe) running = false; }
+if (!reduce) {
+  size(); parts = Array.from({length: lowEnd ? 26 : innerWidth < 600 ? 38 : 75}, () => nueva(Math.random() * H));
+  let rw = innerWidth;
+  const ro = new ResizeObserver(() => { if (Math.abs(innerWidth - rw) > 0 || !W) { rw = innerWidth; size(); } else { const h = cv.clientHeight; if (Math.abs(h - H) > 120) size(); } });
+  ro.observe(cv);
+  const vis = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; arrancar(); });
+  vis.observe(cv);
+  document.addEventListener("visibilitychange", arrancar);
+}
+
+/* ---------- Carnet ---------- */
+const fN = $("#fNombre"), fC = $("#fCargo"), card = $("#card"), fEst = $("#fEstado");
+const NOMBRE_RE = /^@[a-z0-9._]{2,24}$/;
+const hash = s => { let h = 2166136261; for (const ch of s) { h ^= ch.codePointAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+const hoyTxt = new Date().toLocaleDateString("es-ES", {day:"2-digit", month:"2-digit", year:"numeric"});
+const fmtNum = n => String(n).padStart(4, "0");
+const guardado = { get() { try { return JSON.parse(localStorage.getItem("sb-carnet")); } catch(e) { return null; } }, set(c) { try { localStorage.setItem("sb-carnet", JSON.stringify(c)); } catch(e) {} } };
+let miCarnet = guardado.get();
+let actual = null; /* carnet ya emitido que se está enseñando */
+function nombreLimpio() { let n = fN.value.trim().toLowerCase().replace(/\s+/g, ""); if (!n) return "@tu_nombre"; return n.startsWith("@") ? n : "@" + n; }
+function datosCarnet() {
+  if (actual) return { n: actual.nombre, c: actual.cargo, num: fmtNum(actual.n), fecha: actual.fecha, h: hash(actual.nombre + "barras") };
+  const n = nombreLimpio(); return { n, c: cargoLimpio() || "Afiliado raso", num: "Por asignar", fecha: hoyTxt, h: hash(n + "barras") };
+}
+function barras(h) { const out = []; let x = h; for (let i = 0; i < 46; i++) { x = Math.imul(x ^ (x >>> 15), 2246822507) >>> 0; out.push(1 + (x % 4)); } return out; }
+function pintarCarnet() {
+  const d = datosCarnet();
+  $("#cNombre").textContent = d.n; $("#cCargo").textContent = d.c; $("#cNum").textContent = d.num; $("#cFecha").textContent = d.fecha;
+  $("#cBarras").innerHTML = barras(d.h).map((w,i) => `<i style="width:${w}px;${i%2 ? "background:transparent" : ""}"></i>`).join("");
+}
+function estado(msg, tipo = "") { fEst.textContent = msg; fEst.className = "estado " + tipo; }
+function modo() {
+  const tengo = !!actual;
+  $("#form").hidden = tengo; $("#yaEs").hidden = !tengo;
+  if (tengo) $("#yaNum").textContent = "nº " + fmtNum(actual.n);
+  pintarCarnet();
+}
+const IDEAS = ["Delegado del bigote", "Tesorero de likes", "Jefe de huelga", "Guardián del mando", "Comentarista de élite", "Barbero oficial", "Ministro del bigote", "Becario eterno", "Portavoz de la asamblea", "Inspector de cartuchos", "Capitán de los likes", "Sheriff del chat", "Peinador oficial", "Rey del lag", "Guardaespaldas de Hugo"];
+const CARGO_RE = /^[\p{L}\p{N} .,'¡!¿?&()-]{2,28}$/u;
+function cargoLimpio() { return fC.value.trim().replace(/\s+/g, " "); }
+fN.addEventListener("input", () => { estado(""); pintarCarnet(); }); fC.addEventListener("input", () => { estado(""); pintarCarnet(); });
+$("#fAzar").addEventListener("click", () => { let c; do { c = IDEAS[Math.random() * IDEAS.length | 0]; } while (c === fC.value && IDEAS.length > 1); fC.value = c; estado(""); pintarCarnet(); card.animate([{transform:"rotateY(0)"},{transform:"rotateY(360deg)"}], {duration: reduce ? 0 : 700, easing:"cubic-bezier(.6,0,.2,1)"}); });
+$("#yaOtro").addEventListener("click", () => { actual = null; fN.value = ""; estado(""); modo(); fN.focus(); });
+$("#yaBajar").addEventListener("click", () => descargar(false));
+if (miCarnet) actual = miCarnet;
+modo();
+/* Si su carnet se borró del muro (o cambió), se olvida en este navegador */
+if (miCarnet) fetch("/api/carnet?nombre=" + encodeURIComponent(miCarnet.nombre)).then(async r => {
+  if (r.status === 404 || (r.ok && (await r.json()).carnet?.n !== miCarnet.n)) {
+    try { localStorage.removeItem("sb-carnet"); } catch(e) {}
+    miCarnet = null; actual = null; modo();
+    document.querySelectorAll(".af.yo").forEach(el => el.classList.remove("yo"));
+  }
+}).catch(() => {});
+
+const zone = card.parentElement;
+if (!reduce) {
+  let mx = 0, my = 0, pend = false;
+  const mover = () => { pend = false; const r = card.getBoundingClientRect(), x = Math.min(1, Math.max(0, (mx - r.left) / r.width)), y = Math.min(1, Math.max(0, (my - r.top) / r.height)); card.style.setProperty("--ry", (x - .5) * 22 + "deg"); card.style.setProperty("--rx", -(y - .5) * 22 + "deg"); card.style.setProperty("--mx", x * 100 + "%"); card.style.setProperty("--my", y * 100 + "%"); };
+  zone.addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; if (!pend) { pend = true; requestAnimationFrame(mover); } }, {passive:true});
+  zone.addEventListener("pointerleave", () => { card.style.setProperty("--rx","0deg"); card.style.setProperty("--ry","0deg"); card.style.setProperty("--mx","50%"); card.style.setProperty("--my","50%"); });
+}
+
+let logoImg = null;
+async function generarPNG() {
+  try { await document.fonts.ready; } catch(e) {}
+  if (!logoImg) { logoImg = new Image(); logoImg.src = "assets/sindicato.webp"; }
+  if (!logoImg.complete) await new Promise(r => { logoImg.onload = r; logoImg.onerror = r; });
+  const d = datosCarnet(), Wc = 1200, Hc = 757, c = document.createElement("canvas"); c.width = Wc; c.height = Hc;
+  const g = c.getContext("2d");
+  const rr = (x,y,w,h,r) => { g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); };
+  rr(0,0,Wc,Hc,40); g.save(); g.clip();
+  const bg = g.createRadialGradient(Wc*.85, Hc*.15, 10, Wc*.85, Hc*.15, Wc*1.1); bg.addColorStop(0,"#4a0a10"); bg.addColorStop(.55,"#160607"); bg.addColorStop(1,"#050202");
+  g.fillStyle = bg; g.fillRect(0,0,Wc,Hc);
+  g.fillStyle = "#ff2b2b"; g.fillRect(0,0,Wc,Hc*.2);
+  g.fillStyle = "#000"; g.textBaseline = "middle";
+  g.font = '900 52px "Big Shoulders Display", Impact, sans-serif'; g.fillText("EL SINDICATO BIGOTUDO", 60, Hc*.1);
+  g.font = '700 28px "Chakra Petch", sans-serif'; g.textAlign = "right"; g.fillText("Carnet de afiliado", Wc-60, Hc*.1); g.textAlign = "left";
+  const lx = 60, ly = Hc*.27, ls = Wc*.33;
+  g.save(); g.beginPath(); g.arc(lx+ls/2, ly+ls/2, ls/2+10, 0, 7); g.fillStyle = "#b3121a"; g.fill(); g.beginPath(); g.arc(lx+ls/2, ly+ls/2, ls/2+6, 0, 7); g.fillStyle = "#000"; g.fill(); g.restore();
+  if (logoImg.naturalWidth) g.drawImage(logoImg, lx, ly, ls, ls);
+  const dx = Wc*.43; let y = Hc*.30;
+  const campo = (k, v, size, color, x = dx, maxW = Wc - dx - 60) => { g.fillStyle = "#a99a95"; g.font = '600 24px "Chakra Petch", sans-serif'; g.fillText(k, x, y); g.fillStyle = color; let s = size; g.font = `900 ${s}px "Big Shoulders Display", Impact, sans-serif`; while (g.measureText(v).width > maxW && s > 30) { s -= 2; g.font = `900 ${s}px "Big Shoulders Display", Impact, sans-serif`; } g.fillText(v, x, y + 12 + s*.55); };
+  campo("Nombre", d.n.toUpperCase(), 78, "#f3e7df"); y += 130;
+  campo("Cargo", d.c.toUpperCase(), 46, "#ff2b2b"); y += 100;
+  campo("Nº de afiliado", d.num, 46, "#ff2b2b", dx, 220); campo("Fecha de alta", d.fecha, 46, "#ff2b2b", dx + 280, 300);
+  g.save(); g.translate(Wc*.85, Hc*.83); g.rotate(-.28); g.strokeStyle = "rgba(255,43,43,.8)"; g.lineWidth = 6; g.beginPath(); g.arc(0,0,108,0,7); g.stroke(); g.lineWidth = 3; g.beginPath(); g.arc(0,0,92,0,7); g.stroke();
+  g.fillStyle = "rgba(255,43,43,.9)"; g.textAlign = "center"; g.font = '900 33px "Big Shoulders Display", Impact, sans-serif'; g.fillText("AFILIADO", 0, -18); g.fillText("CON BIGOTE", 0, 22); g.restore();
+  let bx = 60; g.fillStyle = "#f3e7df"; const bw = barras(d.h); const k = (Wc * .64 - 60) / bw.reduce((s,w) => s + w + 2, 0);
+  bw.forEach((w,i) => { if (i % 2 === 0) g.fillRect(bx, Hc*.85, w*k, Hc*.09); bx += (w + 2) * k; });
+  g.restore();
+  return c.toDataURL("image/png");
+}
+const dlg = $("#dlg");
+let bienvenida = "";
+async function descargar(nuevo) {
+  const url = await generarPNG();
+  const nombre = "carnet-" + fmtNum(actual.n) + "-" + actual.nombre.replace(/[^a-z0-9_]/gi, "") + ".png";
+  $("#dlgImg").src = url; $("#dlgDl").href = url; $("#dlgDl").download = nombre;
+  try { const a = document.createElement("a"); a.href = url; a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); } catch(err) {}
+  bienvenida = nuevo ? `Bienvenido al sindicato, afiliado nº ${fmtNum(actual.n)}` : "";
+  try { dlg.showModal(); } catch(err) { dlg.setAttribute("open", ""); }
+}
+$("#form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const nombre = nombreLimpio();
+  if (!NOMBRE_RE.test(nombre)) { estado("Escribe tu nombre de TikTok: de 2 a 24 letras, números, puntos o guiones bajos.", "err"); fN.focus(); return; }
+  const cargo = cargoLimpio();
+  if (cargo && !CARGO_RE.test(cargo)) { estado("El cargo tiene que tener de 2 a 28 caracteres: letras, números, espacios y signos básicos.", "err"); fC.focus(); return; }
+  if (cargo.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().includes("fundador")) { estado("Ese cargo está reservado para Hugo. Elige otro.", "err"); fC.focus(); return; }
+  const btn = $("#fEnviar"); btn.disabled = true; btn.textContent = "Imprimiendo carnet...";
+  estado("");
+  try {
+    let res, data = null;
+    for (let intento = 0; intento < 4; intento++) {
+      res = await fetch("/api/carnet", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ nombre, cargo }) });
+      data = null; try { data = await res.json(); } catch(err) {}
+      if (res.status !== 503 && res.status !== 409) break;
+      btn.textContent = "Hay cola en la sede...";
+      await new Promise(ok => setTimeout(ok, 1200 + Math.random() * 1500));
+    }
+    if (!data) throw new Error("sin-servidor");
+    if (!res.ok || !data.carnet) { estado(data.mensaje || "No se ha podido sacar el carnet. Prueba otra vez.", "err"); return; }
+    actual = data.carnet;
+    if (!miCarnet || data.nuevo) { miCarnet = actual; guardado.set(actual); }
+    modo();
+    if (!data.nuevo) toast(`Ese nombre ya tenía carnet: es el nº ${fmtNum(actual.n)}`);
+    if (data.nuevo) muroNuevo(actual);
+    await descargar(data.nuevo);
+  } catch(err) {
+    estado("No se ha podido conectar con la sede. Comprueba tu conexión y prueba en un momento.", "err");
+  } finally { btn.disabled = false; btn.textContent = "Sacar mi carnet"; }
+});
+$("#dlgX").addEventListener("click", () => dlg.close());
+dlg.addEventListener("close", () => { if (bienvenida) toast(bienvenida); });
+
+/* ---------- Muro de afiliados ---------- */
+const mGrid = $("#mGrid"), mEst = $("#mEstado"), mMas = $("#mMas");
+const CORONA = '<svg viewBox="0 0 26 20" role="img" aria-label="Fundador"><path d="M1 6l6 5 6-9 6 9 6-5-3 13H4z"/></svg>';
+let vista = "ultimos", pagCargada = null, ultimaPag = 0, cargando = false;
+function tile(c, extra = "") {
+  const jefe = c.n === 1, yo = miCarnet && miCarnet.n === c.n;
+  return `<article class="af${jefe ? " jefe" : ""}${yo ? " yo" : ""}${extra}" data-n="${c.n}"><div class="num">Nº ${fmtNum(c.n)}</div><div class="nom">${esc(c.nombre)}</div><div class="car">${esc(c.cargo)}</div><div class="fec">${esc(c.fecha)}</div>${jefe ? CORONA : ""}</article>`;
+}
+function totalAfil(t) { $("#mTotal").textContent = t.toLocaleString("es-ES"); $("#sAfil").textContent = t.toLocaleString("es-ES"); }
+async function pedirMuro(pagina) {
+  const res = await fetch("/api/muro" + (pagina == null ? "" : "?pagina=" + pagina));
+  const d = await res.json(); if (!res.ok) throw new Error("muro"); return d;
+}
+async function cargarMuro(reset) {
+  if (cargando) return; cargando = true; mMas.hidden = true;
+  if (reset) { mGrid.innerHTML = ""; pagCargada = null; mEst.textContent = "Cargando afiliados..."; }
+  try {
+    if (vista === "primeros") {
+      const d = await pedirMuro(0); totalAfil(d.total);
+      mGrid.innerHTML = d.carnets.map(c => tile(c)).join("");
+      mEst.textContent = d.carnets.length < 100 ? `Quedan ${100 - d.carnets.length} plazas entre los 100 primeros. Corre.` : "Los 100 primeros ya están completos.";
+    } else {
+      const d = await pedirMuro(pagCargada == null ? null : pagCargada - 1);
+      totalAfil(d.total); ultimaPag = d.ultima; pagCargada = d.pagina;
+      mGrid.insertAdjacentHTML("beforeend", d.carnets.slice().reverse().map(c => tile(c)).join(""));
+      mEst.textContent = d.total === 1 ? "De momento solo está el fundador. Sé el siguiente." : "";
+      mMas.hidden = pagCargada <= 0;
+      if (mGrid.children.length < 24 && pagCargada > 0) { cargando = false; return cargarMuro(false); }
+    }
+  } catch(err) {
+    mEst.textContent = "El muro no responde ahora mismo. Recarga la página en un momento.";
+  } finally { cargando = false; }
+}
+function muroNuevo(c) {
+  const t = Number(($("#mTotal").textContent || "0").replace(/\D/g, "")) || 0; totalAfil(Math.max(t + 1, c.n));
+  if (vista === "ultimos") { mGrid.insertAdjacentHTML("afterbegin", tile(c, " nuevo")); mEst.textContent = ""; }
+  else if (c.n <= 100) cargarMuro(true);
+}
+document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  vista = b.dataset.v; cargarMuro(true);
+}));
+mMas.addEventListener("click", () => cargarMuro(false));
+$("#mBuscar").addEventListener("submit", async e => {
+  e.preventDefault();
+  let q = $("#mQ").value.trim().toLowerCase().replace(/\s+/g, ""); if (!q) { cargarMuro(true); return; }
+  if (!q.startsWith("@")) q = "@" + q;
+  if (!NOMBRE_RE.test(q)) { mEst.textContent = "Ese nombre no es válido."; return; }
+  mEst.textContent = "Buscando...";
+  try {
+    const res = await fetch("/api/carnet?nombre=" + encodeURIComponent(q)); const d = await res.json();
+    if (res.status === 404) { mGrid.innerHTML = ""; mMas.hidden = true; mEst.textContent = `${q} todavía no tiene carnet.`; return; }
+    if (!d.carnet) throw new Error();
+    mGrid.innerHTML = tile(d.carnet, " nuevo"); mMas.hidden = true; mEst.textContent = `Encontrado. Borra la búsqueda para volver al muro.`;
+  } catch(err) { mEst.textContent = "No se ha podido buscar ahora mismo."; }
+});
+$("#mQ").addEventListener("input", e => { if (!e.target.value) cargarMuro(true); });
+/* Se carga cuando el muro se acerca a la pantalla, y el total ya al entrar */
+const muroObs = new IntersectionObserver(es => { if (es[0].isIntersecting) { muroObs.disconnect(); cargarMuro(true); } }, { rootMargin: "600px" });
+muroObs.observe($("#muro"));
+pedirMuro().then(d => totalAfil(d.total)).catch(() => {});
+
+/* ---------- En votación ---------- */
+const TIKTOK_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.3-1.6Z"/></svg>';
+function pintarVotacion(d) {
+  const cs = (d && Array.isArray(d.comentarios) ? d.comentarios : []).slice(0, 3).sort((a,b) => (b.likes||0) - (a.likes||0));
+  const video = d && /^https:\/\/(www\.)?tiktok\.com\//.test(d.video || "") ? d.video : CONFIG.tiktok;
+  if (!cs.length) {
+    $("#vLista").innerHTML = `<div class="vvacio">${BIG}<div><h3>Votación del día ${esc(d?.dia ?? 1)}: abierta en TikTok</h3><p>Aún no hay comentarios aquí. Deja el tuyo en el último vídeo y, si se cuela entre los 3 más votados, aparecerá en esta lista.</p><a class="btn" href="${esc(video)}" target="_blank" rel="noopener">${TIKTOK_SVG}Comentar en el vídeo</a></div></div>`;
+    $("#vPie").textContent = ""; return;
+  }
+  const max = Math.max(1, ...cs.map(c => Number(c.likes) || 0));
+  $("#vLista").innerHTML = `<ol class="votos pre">${cs.map((c,i) => `<li class="voto"><q>${esc(c.texto)}</q><div class="quien">Lo pide <b>${esc(c.autor || "alguien")}</b>${i === 0 ? '<span class="gana">Va ganando</span>' : ""}</div><div class="likes">${(Number(c.likes)||0).toLocaleString("es-ES")}<small>likes</small></div><div class="barra"><i style="transform:scaleX(${((Number(c.likes)||0)/max).toFixed(3)})"></i></div></li>`).join("")}</ol>`;
+  const ol = $("#vLista ol"); const vo = new IntersectionObserver(es => { if (es[0].isIntersecting) { ol.classList.remove("pre"); vo.disconnect(); } }, {threshold:.3}); vo.observe(ol);
+  $("#vPie").innerHTML = `${d.actualizado ? "Actualizado el " + esc(d.actualizado) + ". " : ""}<a href="${esc(video)}" target="_blank" rel="noopener">Ver el vídeo y votar</a>`;
+}
+fetch("datos/proximamente.json", { cache: "no-cache" }).then(r => r.json()).then(pintarVotacion).catch(() => pintarVotacion(null));
+
+/* ---------- Toast y copiar ---------- */
+const tEl = $("#toast"); let tT;
+function toast(msg) { tEl.textContent = msg; tEl.classList.add("on"); clearTimeout(tT); tT = setTimeout(() => tEl.classList.remove("on"), 3200); }
+$("#copiar").addEventListener("click", async () => { try { await navigator.clipboard.writeText(location.href.split("#")[0]); toast("Enlace copiado. Pásalo por el grupo."); } catch(e) { toast(location.href.split("#")[0]); } });
+
+/* ---------- Secreto: lluvia de bigotes ---------- */
+function lluvia() {
+  toast("Has encontrado el bigote secreto");
+  if (reduce) return;
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("viewBox", "0 0 200 64"); s.setAttribute("class", "rain"); s.innerHTML = '<use href="#bigote"/>';
+    s.style.left = Math.random() * 100 + "vw"; s.style.width = 40 + Math.random() * 70 + "px";
+    s.style.setProperty("--r", (Math.random() * 720 - 360) + "deg");
+    s.style.animationDuration = 2 + Math.random() * 2.5 + "s"; s.style.animationDelay = Math.random() * 1.2 + "s";
+    document.body.appendChild(s); setTimeout(() => s.remove(), 6000);
+  }
+}
+const KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"]; let kPos = 0;
+addEventListener("keydown", e => { kPos = (e.key === KONAMI[kPos] || e.key.toLowerCase() === KONAMI[kPos]) ? kPos + 1 : (e.key === KONAMI[0] ? 1 : 0); if (kPos === KONAMI.length) { kPos = 0; lluvia(); } });
+let clicks = 0, cT;
+$("#logo").addEventListener("click", () => {
+  clicks++; clearTimeout(cT); cT = setTimeout(() => clicks = 0, 1500);
+  if (!reduce) $("#logo").animate([{scale:1},{scale:.92},{scale:1.04},{scale:1}], {duration:300});
+  if (clicks >= 5) { clicks = 0; lluvia(); }
+});
+}
+</script>
+</body>
+</html>
