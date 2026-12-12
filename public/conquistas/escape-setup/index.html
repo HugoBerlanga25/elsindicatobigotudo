@@ -42,16 +42,16 @@ h1 em{font-style:normal;color:var(--red)}
 /* HUD */
 .hud{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:start;padding:12px;pointer-events:none;opacity:0;transform:translateY(-10px);transition:.5s .6s}
 #juego3d.jugando .hud{opacity:1;transform:none}
-.chip{display:flex;align-items:center;gap:10px;background:rgba(10,5,12,.72);border:1px solid rgba(255,255,255,.12);padding:6px 12px 6px 6px;backdrop-filter:blur(6px)}
+.chip{display:flex;align-items:center;gap:10px;background:rgba(10,5,12,.72);border:1px solid rgba(255,255,255,.12);padding:6px 12px 6px 6px}
 .chip b{background:var(--red);color:#000;font:900 18px/1 "Big Shoulders Display";text-transform:uppercase;padding:6px 8px}
 #reloj{font:700 20px var(--mono);letter-spacing:.02em}
 #monedas{display:flex;gap:6px;padding:7px 10px}
 #monedas i{width:28px;height:28px;border-radius:50%;border:2px dashed rgba(255,197,49,.45);display:grid;place-items:center;transition:.3s}
 #monedas i.lleno{border:2px solid #fff2b0;background:radial-gradient(circle at 35% 30%,#fff2b0,var(--oro) 45%,#b87905);box-shadow:0 0 14px rgba(255,197,49,.8);animation:pop .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes pop{from{transform:scale(.2)}}
-.mandos{position:absolute;z-index:5;left:12px;bottom:12px;display:flex;gap:8px;opacity:0;transition:.5s .6s}
+.mandos{position:absolute;z-index:5;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none;opacity:0;transition:.5s .6s}
 #juego3d.jugando .mandos{opacity:1}
-.mandos button{background:rgba(10,5,12,.78);border:1px solid rgba(255,255,255,.16);color:var(--ink);padding:8px 14px;font-weight:700;backdrop-filter:blur(6px)}
+.mandos button{pointer-events:auto;background:rgba(10,5,12,.78);border:1px solid rgba(255,255,255,.16);color:var(--ink);padding:8px 14px;font-weight:700}
 .mandos button:hover{border-color:var(--red)}
 #btnPista[data-n]::after{content:" · " attr(data-n)}
 
@@ -116,6 +116,7 @@ aside h2{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase;margin
   <div class="mandos">
     <button type="button" id="btnPista">Pista</button>
     <button type="button" id="btnSonido" aria-pressed="false">Sonido</button>
+    <button type="button" id="btnCalidad">Gráficos: Auto</button>
   </div>
   <div id="bocadillo" role="status" aria-live="polite"></div>
 
@@ -160,6 +161,6 @@ aside h2{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase;margin
   pintar(); addEventListener("escape-ranking", pintar);
 })();
 </script>
-<script type="module" src="/conquistas/escape-setup/juego3d.js?v=1"></script>
+<script type="module" src="/conquistas/escape-setup/juego3d.js?v=2"></script>
 </body>
 </html>
