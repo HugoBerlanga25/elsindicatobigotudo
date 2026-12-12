@@ -30,12 +30,12 @@
    "orden": "menor",
    "top": []
   },
-  "escape-setup": {
-   "orden": "menor",
-   "top": []
-  },
   "snake-bigotudo": {
    "orden": "mayor",
+   "top": []
+  },
+  "escape-setup": {
+   "orden": "menor",
    "top": []
   }
  }
