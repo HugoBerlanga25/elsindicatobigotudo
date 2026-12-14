@@ -58,6 +58,7 @@ h1 em{font-style:normal;color:var(--red)}
 /* bocadillo */
 #bocadillo{position:absolute;z-index:6;left:50%;bottom:66px;transform:translate(-50%,12px);width:min(560px,calc(100% - 24px));background:#f3e7df;color:#120a0a;font-weight:700;font-size:clamp(15px,2vw,17px);line-height:1.4;padding:12px 16px;border-left:6px solid var(--red);box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.25s}
 #bocadillo.ver{opacity:1;transform:translate(-50%,0)}
+@media(max-width:520px){.mandos button{padding:7px 11px;font-size:14px}#bocadillo{bottom:58px}}
 
 /* intro */
 .capa{position:absolute;inset:0;z-index:10;display:grid;place-items:center;padding:20px;text-align:center}
@@ -161,6 +162,6 @@ aside h2{font:900 30px/1 "Big Shoulders Display";text-transform:uppercase;margin
   pintar(); addEventListener("escape-ranking", pintar);
 })();
 </script>
-<script type="module" src="/conquistas/escape-setup/juego3d.js?v=5"></script>
+<script type="module" src="/conquistas/escape-setup/juego3d.js?v=6"></script>
 </body>
 </html>
